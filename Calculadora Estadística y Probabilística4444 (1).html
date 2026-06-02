@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<!-- saved from url=(0071)file:///C:/Users/Rafael/Downloads/Project/control-biblioteca/index.html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Estadística y Probabilística</title>
+    <link rel="stylesheet" href="./Calculadora Estadística y Probabilística4444_files/style.css">
+    <script src="./Calculadora Estadística y Probabilística4444_files/chart.js.descarga"></script>
+    <script src="./Calculadora Estadística y Probabilística4444_files/chartjs-chart-boxplot@4"></script>
+</head>
+<body>
+    <div id="toast" class="toast hidden-start">⚠️ Ingresa datos numéricos válidos.</div>
+
+    <div class="container">
+        <header class="fade-in-header">
+            <div class="header-top">
+                <h1>Herramienta de Análisis Estadístico</h1>
+                <button class="btn-icon" onclick="toggleDarkMode()" title="Cambiar Tema" style="font-size: 14px; font-weight: bold; background: var(--border); padding: 5px 10px; border-radius: 5px;">Modo Oscuro</button>
+            </div>
+            <div class="tabs no-print">
+                <button class="tab-btn active" onclick="showTab(&#39;modulo1&#39;)">Descriptiva</button>
+                <button class="tab-btn" onclick="showTab(&#39;modulo2&#39;)">Probabilidad</button>
+            </div>
+        </header>
+
+        <div id="modulo1" class="tab-content active">
+            <div class="card enter-anim no-print">
+                <div class="header-with-action">
+                    <label for="dataInput">Ingresa los datos (Población o Muestra):</label>
+                    <button class="btn-example" onclick="cargarEjemploM1()">Simulación Térmica</button>
+                </div>
+                <textarea id="dataInput" rows="3" placeholder="Ej: 45.5, 46.2, 48.1, 45.9..."></textarea>
+                <button class="btn-primary" id="btnProcesarM1" onclick="procesarModulo1()" style="">Procesar Datos</button>
+            </div>
+
+            <div id="resultadosM1" class="results-grid animate-results">
+                <div class="card full-width stagger-1">
+                    <h3>Panel de Tendencia Central y Dispersión</h3>
+                    <div class="kpi-grid">
+                        <div class="kpi-card"><span>Muestra (n)</span><div id="resN" class="kpi-value" style="animation: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0s 1 normal forwards running popIn;">13</div></div>
+                        <div class="kpi-card"><span>Media (x̄)</span><div id="resMedia" class="kpi-value" style="animation: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0s 1 normal forwards running popIn;">48.0000</div></div>
+                        <div class="kpi-card"><span>Mediana (Me)</span><div id="resMediana" class="kpi-value" style="animation: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0s 1 normal forwards running popIn;">48.0000</div></div>
+                        <div class="kpi-card"><span>Moda (Mo)</span><div id="resModa" class="kpi-value" style="font-size: 1.2em; animation: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0s 1 normal forwards running popIn;">47.8, 48.1</div></div>
+                        <div class="kpi-card"><span>Varianza (S²)</span><div id="resVarianza" class="kpi-value" style="animation: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0s 1 normal forwards running popIn;">2.9367</div></div>
+                        <div class="kpi-card"><span>Desviación (S)</span><div id="resDesv" class="kpi-value" style="animation: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0s 1 normal forwards running popIn;">1.7137</div></div>
+                    </div>
+                    <div id="interpretacionDispersion" class="interpretacion-box"><strong>Coeficiente de Variación (CV):</strong> 3.57%<br>La dispersión térmica de este sistema embebido es <strong>Baja (Homogénea)</strong>.</div>
+                </div>
+
+                <div class="card stagger-2 no-print">
+                    <h3>Cálculo de Fractiles (Posición)</h3>
+                    <select id="tipoPosicion" class="input-anim">
+                        <option value="4">Cuartil (Div 4)</option>
+                        <option value="10">Decil (Div 10)</option>
+                        <option value="100">Percentil (Div 100)</option>
+                    </select>
+                    <input type="number" id="valorPosicion" class="input-anim" placeholder="Factor k (Ej: 1, 2...)" min="1">
+                    <button class="btn-primary" onclick="calcularPosicion()">Calcular Fractil</button>
+                    <p id="resPosicion" class="highlight-result hidden-start"></p>
+                </div>
+
+                <div class="card full-width stagger-3">
+                    <h3>Tabla de Distribución de Frecuencias</h3>
+                    <div class="table-responsive">
+                        <table id="tablaFrecuencias">
+                            <thead>
+                                <tr><th>Clases (k)</th><th>Límites [Li - Ls)</th><th>Fronteras</th><th>Marca (Xi)</th><th>Frecuencia (fi)</th></tr>
+                            </thead>
+                            <tbody><tr><td>1</td><td>[45.50, 46.64)</td>
+        <td>45.45 - 46.69</td><td>46.07</td><td>4</td></tr><tr><td>2</td><td>[46.64, 47.78)</td>
+        <td>46.59 - 47.83</td><td>47.21</td><td>0</td></tr><tr><td>3</td><td>[47.78, 48.92)</td>
+        <td>47.73 - 48.97</td><td>48.35</td><td>5</td></tr><tr><td>4</td><td>[48.92, 50.06)</td>
+        <td>48.87 - 50.11</td><td>49.49</td><td>2</td></tr><tr><td>5</td><td>[50.06, 51.20]</td>
+        <td>50.01 - 51.25</td><td>50.63</td><td>2</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card full-width stagger-4">
+                    <h3>Visualización Gráfica</h3>
+                    <div class="charts-container">
+                        <div class="chart-box"><canvas id="histChart" width="532" height="266" style="display: block; box-sizing: border-box; height: 266px; width: 532px;"></canvas></div>
+                        <div class="chart-box"><canvas id="boxChart" width="532" height="266" style="display: block; box-sizing: border-box; height: 266px; width: 532px;"></canvas></div>
+                    </div>
+                    <button class="btn-primary no-print" style="margin-top: 15px;" onclick="window.print()">Exportar / Imprimir Reporte</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="modulo2" class="tab-content">
+            <div class="card enter-anim no-print" style="margin-bottom: 20px; text-align: center;">
+                <button class="btn-example" onclick="cargarEjemploM2()">Ejecutar Análisis de Probabilidad</button>
+            </div>
+            
+            <div class="results-grid">
+                <div class="card stagger-1">
+                    <h3>Análisis Combinatorio</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <div><label>Población (n)</label><input type="number" id="valN" class="input-anim no-print" placeholder="n" min="0"></div>
+                        <div><label>Muestra (r)</label><input type="number" id="valR" class="input-anim no-print" placeholder="r" min="0"></div>
+                    </div>
+                    <div class="btn-group no-print">
+                        <button class="btn-primary" id="btnFact" onclick="calcFactorial()">Factorial (n!)</button>
+                        <button class="btn-primary" id="btnPerm" onclick="calcPermutacion()">Permutación</button>
+                        <button class="btn-primary" id="btnComb" onclick="calcCombinacion()">Combinación</button>
+                    </div>
+                    <div id="resConteo" class="kpi-card hidden-start" style="margin-top: 10px;"></div>
+                </div>
+
+                <div class="card stagger-2">
+                    <h3>Expansión del Binomio de Newton</h3>
+                    <p class="no-print">Genera el polinomio para (a + b)<sup>n</sup></p>
+                    <input type="number" id="binN" class="input-anim no-print" placeholder="Potencia (n)" min="0" max="20">
+                    <button class="btn-primary no-print" id="btnBinomio" onclick="calcBinomio()">Desarrollar Polinomio</button>
+                    <div id="resBinomio" class="math-box hidden-start"></div>
+                </div>
+
+                <div class="card full-width stagger-3">
+                    <h3>Análisis de Conjuntos y Dependencia</h3>
+                    <div class="prob-inputs no-print">
+                        <div><label>P(A)</label><input type="number" id="pA" placeholder="Ej: 0.6" step="0.01"></div>
+                        <div><label>P(B)</label><input type="number" id="pB" placeholder="Ej: 0.4" step="0.01"></div>
+                        <div><label>P(A∩B) Intersección</label><input type="number" id="pAintB" placeholder="Ej: 0.24" step="0.01"></div>
+                    </div>
+                    <button class="btn-primary no-print" id="btnProb" onclick="calcProbabilidad()">Generar Diagrama y Analizar</button>
+                    
+                    <div id="resProbabilidad" class="hidden-start" style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center;">
+                        <div style="flex: 1; min-width: 250px;">
+                            <canvas id="vennCanvas" width="300" height="150" style="width: 100%; max-width: 300px; display: block; margin: 0 auto;"></canvas>
+                        </div>
+                        <div id="textoProbabilidad" style="flex: 1; min-width: 250px; font-size: 1.1em; line-height: 1.6;">
+                            </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="./Calculadora Estadística y Probabilística4444_files/script.js"></script>
+
+</body></html>
